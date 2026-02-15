@@ -1,0 +1,226 @@
+/* ── Print Stylesheet ── */
+
+@media print {
+
+  /* ── Reset to light theme ── */
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-card: #ffffff;
+    --bg-input: #f0f1f3;
+    --bg-hover: transparent;
+
+    --text-primary: #1a1a1a;
+    --text-secondary: #4a4a4a;
+    --text-muted: #6b6b6b;
+
+    --accent: #2563eb;
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+
+    --border: #d1d5db;
+    --shadow: none;
+    --shadow-lg: none;
+  }
+
+  /* ── Page setup ── */
+  @page {
+    margin: 0.75in;
+    size: letter;
+  }
+
+  body {
+    background: #fff;
+    color: #1a1a1a;
+    font-size: 10pt;
+    line-height: 1.4;
+    overflow: visible;
+  }
+
+  /* ── Hide sidebar and interactive elements ── */
+  .sidebar,
+  .app-header .header-actions,
+  .tab-nav,
+  .form-actions,
+  #btn-add-unit,
+  #btn-add-expense,
+  .btn-remove,
+  .toggle-group,
+  .sidebar-toggle,
+  .sidebar-icons,
+  .chart-container canvas,
+  .tip-icon,
+  .validation-errors {
+    display: none !important;
+  }
+
+  /* ── Override layout — full width for results ── */
+  .app-layout {
+    display: block;
+    height: auto;
+  }
+
+  .main-content {
+    overflow: visible;
+    padding: 0;
+    width: 100%;
+  }
+
+  /* ── Print header ── */
+  .app-header {
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .app-header h1 {
+    color: #1a1a1a;
+    font-size: 16pt;
+  }
+
+  /* ── Print-only header with address and date ── */
+  .app-header::after {
+    content: "Printed: " attr(data-print-date);
+    display: block;
+    font-size: 9pt;
+    color: #6b6b6b;
+    margin-top: 0.25rem;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    box-shadow: none;
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .card h2 {
+    color: #1a1a1a;
+    font-size: 13pt;
+    margin-bottom: 0.5rem;
+    border-bottom: 1px solid #d1d5db;
+    padding-bottom: 0.25rem;
+  }
+
+  /* ── Metrics grid ── */
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .metric-card {
+    background: #f8f9fa;
+    border: 1px solid #d1d5db;
+    padding: 0.5rem;
+  }
+
+  .metric-card .metric-label {
+    color: #4a4a4a;
+    font-size: 7pt;
+  }
+
+  .metric-card .metric-value {
+    font-size: 11pt;
+    color: #1a1a1a;
+  }
+
+  .metric-value.positive {
+    color: #16a34a;
+  }
+
+  .metric-value.negative {
+    color: #dc2626;
+  }
+
+  /* ── Proforma table ── */
+  .table-wrapper {
+    overflow: visible;
+  }
+
+  .proforma-table {
+    font-size: 7.5pt;
+    width: 100%;
+  }
+
+  .proforma-table th,
+  .proforma-table td {
+    padding: 0.25rem 0.4rem;
+    border-bottom: 1px solid #d1d5db;
+  }
+
+  .proforma-table th {
+    background: #f0f1f3;
+    color: #4a4a4a;
+    position: static;
+  }
+
+  .proforma-table th:first-child,
+  .proforma-table td:first-child {
+    position: static;
+  }
+
+  .proforma-table tbody tr:hover {
+    background: transparent;
+  }
+
+  .proforma-table tbody tr:hover td:first-child {
+    background: transparent;
+  }
+
+  .text-success {
+    color: #16a34a !important;
+  }
+
+  .text-danger {
+    color: #dc2626 !important;
+  }
+
+  /* ── Charts section — show static canvases ── */
+  #section-charts {
+    break-before: page;
+  }
+
+  #section-charts .chart-container {
+    display: block !important;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    padding: 0.5rem;
+    margin-bottom: 0.75rem;
+    break-inside: avoid;
+  }
+
+  #section-charts .chart-container canvas {
+    display: block !important;
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  .charts-grid {
+    gap: 0.75rem;
+  }
+
+  /* ── Disposition section ── */
+  #section-disposition .form-row {
+    display: none;
+  }
+
+  /* ── General print cleanup ── */
+  a {
+    color: #1a1a1a;
+    text-decoration: none;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ── Page breaks ── */
+  #section-proforma {
+    break-before: page;
+  }
+}
